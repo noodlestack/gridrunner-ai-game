@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GridRunner: Autonomous Precinct — Ultimate AI Game Hackathon</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <h1>GridRunner: Autonomous Precinct</h1>
+          <p class="sub">Top-down AI stealth courier game · WASD / Arrows to drive · Space to boost · R to restart</p>
+        </div>
+        <div class="hud">
+          <div class="chip"><span>SCORE</span><strong id="hud-score">0</strong></div>
+          <div class="chip"><span>DELIVERIES</span><strong id="hud-deliveries">0</strong></div>
+          <div class="chip"><span>ALERT</span><strong id="hud-alert">CALM</strong></div>
+          <div class="chip"><span>SHIELD</span><strong id="hud-shield">100%</strong></div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="760" height="520"></canvas>
+          <div id="overlay" class="overlay" hidden>
+            <h2 id="overlay-title">Run Complete</h2>
+            <p id="overlay-msg"></p>
+            <button id="btn-restart" type="button">Play Again (R)</button>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>Active Contract</h2>
+            <p id="contract-title" class="strong-line"></p>
+            <p id="contract-brief" class="muted"></p>
+            <div class="legend">
+              <span><i class="dot player"></i> Courier (You)</span>
+              <span><i class="dot target"></i> Drop-off Beacon</span>
+              <span><i class="dot patrol"></i> AI Patrol</span>
+              <span><i class="dot chase"></i> AI Pursuit</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>AI Patrol Telemetry</h2>
+            <ul id="ai-log" class="ai-log"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
